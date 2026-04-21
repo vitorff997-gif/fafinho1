@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fafinho learns a lesson</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background-color: #f0f0f0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    button {
+      padding: 14px 36px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border: 2px solid #333;
+      border-radius: 8px;
+      background-color: #fff;
+      transition: transform 0.1s;
+    }
+
+    button:hover {
+      background-color: #ddd;
+    }
+
+    button:active {
+      transform: scale(0.93);
+    }
+
+    #msg {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      color: #555;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Fafinho learns a lesson</h1>
+  <p>Press the button brutally</p>
+  <button onclick="brutalClick()">Fafinho</button>
+  <div id="msg"></div>
+
+  <script>
+    let count = 0;
+    const msgs = [
+      "Ouch!! Too brutal!!",
+      "FAFINHO IS SUFFERING!!",
+      "Please... no more...",
+      "The lesson has been learned.",
+      "OKAY OKAY I GET IT!!",
+      "Fafinho regrets everything."
+    ];
+
+    function playSound() {
+      const ctx = new AudioContext();
+      const oscillator = ctx.createOscillator();
+      const gainNode = ctx.createGain();
+
+      oscillator.connect(gainNode);
+      gainNode.connect(ctx.destination);
+
+      oscillator.type = 'square';
+      oscillator.frequency.setValueAtTime(200, ctx.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.4);
+
+      gainNode.gain.setValueAtTime(0.8, ctx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+
+      oscillator.start(ctx.currentTime);
+      oscillator.stop(ctx.currentTime + 0.4);
+    }
+
+    function brutalClick() {
+      count++;
+      document.getElementById('msg').textContent = msgs[(count - 1) % msgs.length];
+      playSound();
+    }
+  </script>
+
+</body>
+</html>
